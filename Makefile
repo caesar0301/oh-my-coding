@@ -12,9 +12,11 @@
 PRETTIER ?= prettier
 PRETTIER_VERSION ?= 3.10.1
 
-# JSON / YAML / Markdown under the repo (exclude caches / venvs)
-FIND_PRUNE := \( -path './.git/*' -o -path './.venv/*' -o -path './venv/*' \
-	-o -path '*/node_modules/*' -o -path './.ruff_cache/*' -o -path './.soothe/*' \) -prune
+# JSON / YAML / Markdown under the repo (exclude caches / venvs / review state)
+FIND_PRUNE := \( -path './.git/*' -o -path './.venv/*' \
+	-o -path './venv/*' -o -path '*/node_modules/*' -o -path './.ruff_cache/*' \
+	-o -path './.soothe/*' -o -path './.codebuddy/*' -o -path './.omc/*' \
+	-o -path './.omcr/*' \) -prune
 
 JSON_FILES = $(shell find . $(FIND_PRUNE) -o -type f -name '*.json' -print | sort)
 YAML_FILES = $(shell find . $(FIND_PRUNE) -o -type f \( -name '*.yml' -o -name '*.yaml' \) -print | sort)
@@ -45,7 +47,7 @@ format-yaml: ## Format YAML formatting
 format-md: ## Format Markdown with prettier (optional)
 	@files="$(MD_FILES)"; \
 	if [ -z "$$files" ]; then echo "No Markdown files."; exit 0; fi; \
-	command -v $(PRETTIER) >/dev/null 2>&1 || { echo "prettier not found"; exit 1; }; \
+	command -v $(PRETTIER) >/dev/null 2>&1 || { echo "prettier not found. Try: make install-format-tools"; exit 1; }; \
 	$(PRETTIER) --write --prose-wrap preserve $$files
 
 check: json-check yaml-check md-check ## CI: verify format (no write)

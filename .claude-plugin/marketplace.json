@@ -5,8 +5,8 @@
     "url": "https://xiaming.site/"
   },
   "metadata": {
-    "version": "0.0.1",
-    "description": "Decidable API design guidance: a seven-principle, shape-neutral philosophy plus curated case studies from large-scale data APIs. Borrow the philosophy, never the shape."
+    "version": "0.1.0",
+    "description": "Multi-skill coding toolkit: decidable API design guidance (seven-principle, shape-neutral philosophy plus curated case studies) and evidence-bound static code review of Git/SVN change sets with severity-graded findings."
   },
   "plugins": [
     {
@@ -31,6 +31,31 @@
         "evolution",
         "oh-my-coding",
         "omc"
+      ]
+    },
+    {
+      "name": "oh-my-codereview",
+      "description": "Evidence-bound static code review. Pin the reviewed revision, map the change set, apply language-agnostic rules plus pluggable language packs, and deliver a single validated report with severity-graded findings, a conclusion, and a prioritized todo list. Diff-first; full and single-category modes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Xiaming Chen",
+        "url": "https://xiaming.site/"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/oh-my-codereview"],
+      "category": "workflow",
+      "tags": [
+        "code-review",
+        "pr-review",
+        "static-analysis",
+        "diff",
+        "evidence",
+        "severity",
+        "security",
+        "concurrency",
+        "oh-my-codereview",
+        "omcr"
       ]
     }
   ]
