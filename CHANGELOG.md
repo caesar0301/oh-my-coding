@@ -17,6 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Combined root files (README, CHANGELOG, Makefile, `.gitignore`, CI workflow)
   cover both skills.
 
+## [oh-my-codereview 0.1.1] - 2026-12-18
+
+### Added
+
+- New `simplification` review category (`[simplification]` tag):
+  behavior-preserving clarity checks in `references/general/simplification.md`,
+  with implementation and structural lenses.
+- New `simplification` single-category mode and conditional loading rules in
+  `SKILL.md`; the Python and Rust language packs now reference the rule file.
+- README modes table and marketplace manifest updated for the new mode; plugin
+  version bumped to `0.1.1`.
+
 ## [oh-my-codereview 0.1.0] - 2026-10-27
 
 ### Added

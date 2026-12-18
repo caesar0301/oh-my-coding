@@ -81,16 +81,17 @@ All artifacts for one review live in that single output directory.
 Modes (select from a single phrase; when none matches, `full` is used without
 asking):
 
-| Mode             | Trigger example                        | Scope                                        |
-| ---------------- | -------------------------------------- | -------------------------------------------- |
-| `full` (default) | "review this MR", "code review"        | All applicable categories                    |
-| `necessity`      | "should this change be made?"          | Necessity only                               |
-| `security`       | "only check security"                  | Security only                                |
-| `documentation`  | "only review doc consistency"          | Documentation only                           |
-| `concurrency`    | "only check concurrency"               | Concurrency only                             |
-| `dependencies`   | "only check licenses and dependencies" | Dependencies only                            |
-| `io`             | "only check path and IO safety"        | IO only                                      |
-| `style`          | "only check style"                     | Style only, via the applicable language pack |
+| Mode             | Trigger example                                  | Scope                                        |
+| ---------------- | ------------------------------------------------ | -------------------------------------------- |
+| `full` (default) | "review this MR", "code review"                  | All applicable categories                    |
+| `necessity`      | "should this change be made?"                    | Necessity only                               |
+| `security`       | "only check security"                            | Security only                                |
+| `documentation`  | "only review doc consistency"                    | Documentation only                           |
+| `concurrency`    | "only check concurrency"                         | Concurrency only                             |
+| `dependencies`   | "only check licenses and dependencies"           | Dependencies only                            |
+| `io`             | "only check path and IO safety"                  | IO only                                      |
+| `style`          | "only check style"                               | Style only, via the applicable language pack |
+| `simplification` | "can this be clearer without changing behavior?" | Behavior-preserving simplification only      |
 
 The skill is **static analysis only**: it does not execute the reviewed code or
 run its tests, and it never modifies the reviewed code. Language-agnostic rules

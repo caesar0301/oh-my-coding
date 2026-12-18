@@ -5,7 +5,7 @@
     "url": "https://xiaming.site/"
   },
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Multi-skill coding toolkit: decidable API design guidance (seven-principle, shape-neutral philosophy plus curated case studies) and evidence-bound static code review of Git/SVN change sets with severity-graded findings."
   },
   "plugins": [
@@ -35,8 +35,8 @@
     },
     {
       "name": "oh-my-codereview",
-      "description": "Evidence-bound static code review. Pin the reviewed revision, map the change set, apply language-agnostic rules plus pluggable language packs, and deliver a single validated report with severity-graded findings, a conclusion, and a prioritized todo list. Diff-first; full and single-category modes.",
-      "version": "0.1.0",
+      "description": "Evidence-bound static code review. Pin the reviewed revision, map the change set, apply language-agnostic rules plus pluggable language packs, and deliver a single validated report with severity-graded findings, a conclusion, and a prioritized todo list. Diff-first; full and single-category modes including behavior-preserving simplification.",
+      "version": "0.1.1",
       "author": {
         "name": "Xiaming Chen",
         "url": "https://xiaming.site/"
