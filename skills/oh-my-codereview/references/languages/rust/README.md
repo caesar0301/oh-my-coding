@@ -52,6 +52,7 @@ patterns:
 | `../../general/concurrency.md`   | `[concurrency]`                                                                     | `Send`/`Sync`, `Arc<Mutex<T>>` lock scope, poisoning, blocking in async, lock ordering                                                           |
 | `../../general/io.md`            | `[io]`                                                                              | `Path`/`PathBuf` composition, `BufReader`/`BufWriter` flush, temp files, error propagation on writes                                             |
 | `../../general/dependencies.md`  | `[dependencies]`                                                                    | `Cargo.toml` version requirements, `Cargo.lock`, feature flags, re-exports, license metadata                                                     |
+| `../../general/simplification.md` | `[simplification]`                                                                | No Rust-specific instantiation — concept/ownership methodology, applied as-is                                                                  |
 | — (pack-owned)                   | `[style]`                                                                           | RFC 430 casing, `as_`/`to_`/`into_` conversions, common traits, `From`/`TryFrom`, builders, newtypes, `Debug`, rustfmt defaults                  |
 
 Severity, conclusions, feedback tone, and the report format are **not**

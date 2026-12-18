@@ -12,7 +12,7 @@ description: >-
   user asks for a code review, says "review this MR/PR", "review the changes", "review this
   diff against main", asks whether a change is necessary, or asks to review
   only one category such as security, documentation, concurrency, dependencies,
-  IO, or style.
+  IO, style, or behavior-preserving simplification.
 ---
 
 # Oh-My-CodeReview (OMCR)
@@ -68,6 +68,7 @@ the phrase matches nothing, use `full` without asking.
 | `dependencies`   | "only check licenses and dependencies"                | Dependencies only                            | `{REVIEW_DIR}/code-review.md` |
 | `io`             | "only check path and IO safety"                       | IO only                                      | `{REVIEW_DIR}/code-review.md` |
 | `style`          | "only check style"                                    | Style only, via the applicable language pack | `{REVIEW_DIR}/code-review.md` |
+| `simplification` | "can this be clearer without changing behavior?"      | Behavior-preserving simplification only      | `{REVIEW_DIR}/code-review.md` |
 
 Rules:
 
@@ -120,6 +121,7 @@ findings and in the todo list.
 | `[resources]`     | Leaked handles, missing cleanup, temporary artifacts                         | `general/scanning.md`                         |
 | `[testing]`       | Coverage of happy/boundary/error paths, determinism                          | `general/scanning.md`                         |
 | `[conciseness]`   | Quantifiable logic duplication only                                          | `general/scanning.md`                         |
+| `[simplification]` | Behavior-preserving clarity: repeated semantics, single owners, contracts | `general/simplification.md`                   |
 | `[documentation]` | Document-to-code contract consistency                                        | `general/documentation.md`                    |
 | `[concurrency]`   | Data races, locking, pool lifetime, thread affinity                          | `general/concurrency.md`                      |
 | `[dependencies]`  | License, version pinning, supply chain, attribution                          | `general/dependencies.md`                     |
@@ -134,7 +136,11 @@ Loading strategy:
 - Load `general/necessity.md` when the change adds behavior or when the mode is
   `necessity`; load `general/concurrency.md` when shared state, threads, or
   async work is touched; `general/dependencies.md` when a dependency or license
-  changes; `general/io.md` when code reads or writes paths or streams.
+  changes; `general/io.md` when code reads or writes paths or streams;
+  `general/simplification.md` when the mode is `simplification`, or in `full`
+  mode when the change is large enough that a concept spans several files
+  (parallel state threaded through many call sites, one feature touching
+  multiple modules).
 - In a single-category mode, load only that category's rule file plus
   `general/reporting.md` and `general/severity-and-feedback.md`.
 - Do not report problems already covered by the repository's own automated
@@ -279,6 +285,7 @@ oh-my-codereview/
 │   │   ├── workflow.md              # Execution steps, commands, guards, anti-patterns
 │   │   ├── scanning.md              # Security / bugs / performance / resources / testing / conciseness
 │   │   ├── necessity.md             # Necessity assessment
+│   │   ├── simplification.md        # Behavior-preserving clarity (implementation + structure)
 │   │   ├── documentation.md         # Document-to-code consistency
 │   │   ├── concurrency.md           # Language-neutral concurrency safety
 │   │   ├── dependencies.md          # License and dependency risk

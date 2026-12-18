@@ -29,6 +29,7 @@ patterns:
 | `../../general/concurrency.md`   | `[concurrency]`                                                                     | Executor lifetime, synchronization primitives                                                                        |
 | `../../general/io.md`            | `[io]`                                                                              | Path composition, temporary-file handling, stream versus local-path consumers                                        |
 | `../../general/dependencies.md`  | `[dependencies]`                                                                    | Manifest and optional-dependency placement, exact-pin rationale                                                      |
+| `../../general/simplification.md` | `[simplification]`                                                                | No Python-specific instantiation — concept/ownership methodology, applied as-is                                      |
 | — (pack-owned)                   | `[style]`                                                                           | Naming, imports, line length, indentation, comments, type annotations, main guard                                    |
 
 Severity, conclusions, feedback tone, and the report format are **not**
